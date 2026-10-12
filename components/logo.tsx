@@ -1,23 +1,34 @@
+import Image from 'next/image'
+import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
-export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
+export function Logo({ inverted = false, className }: { inverted?: boolean; className?: string }) {
   return (
-    <a href="#top" className={cn('flex items-center gap-2', className)} aria-label="Ecstasy home">
-      <span
-        aria-hidden="true"
-        className="relative flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"
-      >
-        <span className="font-serif text-xl italic leading-none">e</span>
-        <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-accent ring-2 ring-background" />
-      </span>
-      <span
-        className={cn(
-          'text-lg font-semibold tracking-tight',
-          inverted ? 'text-background' : 'text-foreground',
-        )}
-      >
-        Ecstasy
-      </span>
-    </a>
+    <Link
+      href="/"
+      aria-label="Ecstasy home"
+      className={cn(
+        'inline-flex shrink-0 items-center gap-2.5',
+        inverted && 'rounded-lg bg-white px-3 py-2',
+        className,
+      )}
+    >
+      <Image
+        src="/images/ecstasy-mark.png"
+        alt=""
+        width={600}
+        height={650}
+        priority
+        className="h-9 w-auto mix-blend-multiply"
+      />
+      <Image
+        src="/images/ecstasy-wordmark.png"
+        alt="Ecstasy"
+        width={1030}
+        height={125}
+        priority
+        className="h-3.5 w-auto mix-blend-multiply"
+      />
+    </Link>
   )
 }

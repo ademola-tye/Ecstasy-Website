@@ -1,147 +1,119 @@
-import { ArrowRight, ArrowUpRight, Star, TrendingUp, MousePointerClick, Users } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, ArrowUpRight, CalendarClock, TrendingUp } from 'lucide-react'
 
 const stats = [
-  { value: '500+', label: 'Stores scaled' },
-  { value: '$2M+', label: 'Revenue generated' },
-  { value: '95%', label: 'Client retention' },
-  { value: '4.2x', label: 'Avg. ROAS' },
+  { value: '500+', label: 'Stores and shops grown' },
+  { value: '$2M+', label: 'Client revenue generated' },
+  { value: '95%', label: 'Client satisfaction' },
 ]
 
-const revenueBars = [22, 30, 26, 38, 44, 41, 55, 62, 58, 71, 84, 96]
+const channels = [
+  { name: 'Etsy', value: '$18.4K', share: 82 },
+  { name: 'Shopify', value: '$12.9K', share: 64 },
+  { name: 'Print on Demand', value: '$9.6K', share: 48 },
+  { name: 'TikTok Shop', value: '$5.2K', share: 30 },
+]
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-primary/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-1/2 size-[28rem] rounded-full bg-accent/30 blur-3xl"
-      />
-
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-28 lg:pt-24">
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-7xl gap-14 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-28 lg:pt-20">
         <div className="lg:col-span-7">
-          <a
-            href="#results"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          <Link
+            href="/q4-playbook"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-primary/5 py-1.5 pl-1.5 pr-4 text-sm"
           >
-            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">New</span>
-            {'Q4 growth playbooks now open'}
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </a>
+            <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">Q4</span>
+            <span className="text-foreground">Holiday season playbooks are now open</span>
+            <ArrowRight className="size-3.5 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
 
-          <h1 className="mt-6 text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            Scale your store to{' '}
-            <span className="font-serif font-normal italic text-primary">pure ecstasy</span> with data-driven
-            marketing.
+          <h1 className="mt-8 text-balance text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+            We scale ecommerce brands <span className="text-primary">with intent.</span>
           </h1>
-
-          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            We help dropshipping stores, Etsy sellers and handmade brands attract more customers, convert more
-            visitors and grow revenue through proven paid ads, SEO, CRO and retention strategies.
+          <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+            Ecstasy is the growth partner for dropshipping stores, Etsy shops, print on demand brands and handmade
+            businesses. Every client gets a clear 30, 60 and 90 day plan, a dedicated strategist and reporting you can
+            actually understand.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#contact"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-ink"
             >
-              Book a free store audit
+              Get my free store audit
               <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#results"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 text-base font-medium transition-colors hover:bg-muted"
+            </Link>
+            <Link
+              href="/case-studies"
+              className="inline-flex h-12 items-center justify-center rounded-md border border-border bg-card px-6 font-medium transition-colors hover:bg-muted"
             >
-              See case studies
-            </a>
+              See client results
+            </Link>
           </div>
 
-          <div className="mt-8 flex items-center gap-3">
-            <div className="flex -space-x-2" aria-hidden="true">
-              {['bg-primary', 'bg-accent', 'bg-foreground', 'bg-primary/60'].map((c, i) => (
-                <span
-                  key={i}
-                  className={`flex size-9 items-center justify-center rounded-full text-[10px] font-semibold ring-2 ring-background ${c} ${
-                    c === 'bg-accent' ? 'text-accent-foreground' : 'text-background'
-                  }`}
-                >
-                  {['SJ', 'MC', 'ER', 'DK'][i]}
-                </span>
-              ))}
-            </div>
-            <div className="text-sm">
-              <div className="flex items-center gap-0.5" aria-label="Rated 4.9 out of 5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-3.5 fill-primary text-primary" aria-hidden="true" />
-                ))}
-                <span className="ml-1.5 font-semibold">4.9/5</span>
+          <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dd className="font-display text-3xl font-semibold tracking-tight">{s.value}</dd>
+                <dt className="mt-1 text-sm text-muted-foreground">{s.label}</dt>
               </div>
-              <p className="text-muted-foreground">Trusted by 500+ ecommerce founders</p>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative rounded-3xl border border-border bg-card p-5 shadow-[0_30px_80px_-30px_rgba(20,10,40,0.25)]">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl bg-ink p-6 text-ink-foreground shadow-2xl shadow-ink/25 sm:p-8">
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">Store revenue · last 12 months</p>
-                <p className="mt-1 text-3xl font-semibold tracking-tight">$184,320</p>
+                <p className="text-sm text-ink-foreground/60">Client revenue, last 30 days</p>
+                <p className="mt-2 font-display text-4xl font-semibold tracking-tight">$46,120</p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-sm font-semibold text-accent-foreground">
-                <TrendingUp className="size-3.5" aria-hidden="true" />
-                +320%
+              <span className="inline-flex items-center gap-1 rounded-md bg-accent/15 px-2.5 py-1 text-sm font-medium text-accent">
+                <TrendingUp className="size-4" aria-hidden="true" />
+                +312%
               </span>
             </div>
 
-            <div className="mt-6 flex h-40 items-end gap-1.5" role="img" aria-label="Bar chart showing monthly revenue rising steadily over 12 months">
-              {revenueBars.map((h, i) => (
-                <div
-                  key={i}
-                  className={`flex-1 rounded-t-md ${i === revenueBars.length - 1 ? 'bg-primary' : 'bg-primary/20'}`}
-                  style={{ height: `${h}%` }}
-                />
+            <ul className="mt-8 flex flex-col gap-5">
+              {channels.map((c) => (
+                <li key={c.name}>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-ink-foreground/80">{c.name}</span>
+                    <span className="font-medium">{c.value}</span>
+                  </div>
+                  <div className="mt-2 h-1.5 rounded-full bg-ink-foreground/10">
+                    <div className="h-full rounded-full bg-accent" style={{ width: `${c.share}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 grid grid-cols-3 gap-2 border-t border-ink-foreground/10 pt-6 text-center">
+              {[
+                { d: '30', l: 'Foundation' },
+                { d: '60', l: 'Momentum' },
+                { d: '90', l: 'Scale' },
+              ].map((p, i) => (
+                <div key={p.d} className={`rounded-lg p-3 ${i === 2 ? 'bg-primary' : 'bg-ink-foreground/5'}`}>
+                  <p className="font-display text-xl font-semibold">{`${p.d} days`}</p>
+                  <p className="mt-0.5 text-xs text-ink-foreground/70">{p.l}</p>
+                </div>
               ))}
             </div>
-            <div className="mt-2 flex justify-between text-xs text-muted-foreground" aria-hidden="true">
-              <span>Jan</span>
-              <span>Jun</span>
-              <span>Dec</span>
-            </div>
+          </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-muted p-4">
-                <Users className="size-4 text-muted-foreground" aria-hidden="true" />
-                <p className="mt-3 text-2xl font-semibold">+250%</p>
-                <p className="text-sm text-muted-foreground">Traffic increase</p>
-              </div>
-              <div className="rounded-2xl bg-foreground p-4 text-background">
-                <MousePointerClick className="size-4 text-accent" aria-hidden="true" />
-                <p className="mt-3 text-2xl font-semibold">+180%</p>
-                <p className="text-sm text-background/70">Conversion rate</p>
-              </div>
-            </div>
-
-            <div className="absolute -left-6 top-24 hidden rounded-2xl border border-border bg-card px-4 py-3 shadow-lg sm:block">
-              <p className="text-xs text-muted-foreground">New order</p>
-              <p className="text-sm font-semibold">{'+$129.00 · Handmade Candle Set'}</p>
-            </div>
+          <div className="mt-4 flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <CalendarClock className="size-5" aria-hidden="true" />
+            </span>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Limited Q4 onboarding.</span> We take on a small number of
+              new clients each quarter so every account gets senior attention.
+            </p>
           </div>
         </div>
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-2 divide-border overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-4 md:divide-x">
-          {stats.map((s) => (
-            <div key={s.label} className="border-b border-border p-6 md:border-b-0">
-              <dt className="text-sm text-muted-foreground">{s.label}</dt>
-              <dd className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )

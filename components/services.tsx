@@ -1,134 +1,105 @@
-import {
-  Check,
-  Package,
-  Store,
-  HandHeart,
-  Megaphone,
-  Search,
-  MousePointerClick,
-  Mail,
-  Clapperboard,
-  BarChart3,
-} from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowUpRight, BarChart3, Clapperboard, Mail, Megaphone, MousePointerClick, Search } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
+import { services } from '@/lib/services'
 
-const coreServices = [
-  {
-    id: 'dropshipping',
-    icon: Package,
-    title: 'Dropshipping Growth',
-    description:
-      'Turn a generic store into a profitable brand with winning-product research, high-converting pages and scalable ad funnels.',
-    points: [
-      'Winning product research & validation',
-      'Meta, TikTok & Google ad campaigns',
-      'Product page & checkout optimization',
-      'Supplier and fulfillment audits',
-    ],
-  },
-  {
-    id: 'etsy',
-    icon: Store,
-    title: 'Etsy Marketing',
-    description:
-      'Rank higher in Etsy search, win more favorites and convert browsers into buyers with optimized listings and Etsy Ads.',
-    points: [
-      'Keyword research & listing SEO',
-      'Thumbnail and photo direction',
-      'Etsy Ads budget management',
-      'Review & repeat-buyer strategy',
-    ],
-    featured: true,
-  },
-  {
-    id: 'handmade',
-    icon: HandHeart,
-    title: 'Handmade Brands',
-    description:
-      'Build a brand people fall in love with. We craft the story, the audience and the acquisition engine behind your craft.',
-    points: [
-      'Brand positioning & storytelling',
-      'Shopify store design & launch',
-      'Influencer & UGC partnerships',
-      'Customer acquisition strategy',
-    ],
-  },
-]
-
-const capabilities = [
-  { icon: Megaphone, title: 'Paid Social & Search', text: 'Full-funnel campaigns on Meta, TikTok, Google & Pinterest.' },
-  { icon: Search, title: 'Ecommerce SEO', text: 'Technical, on-page and content SEO that compounds every month.' },
-  { icon: MousePointerClick, title: 'Conversion Optimization', text: 'A/B testing, UX audits and landing pages that sell.' },
-  { icon: Mail, title: 'Email & SMS', text: 'Klaviyo flows and campaigns that drive 30%+ of revenue.' },
-  { icon: Clapperboard, title: 'Creative Studio', text: 'Scroll-stopping ad creative, UGC and product photography.' },
-  { icon: BarChart3, title: 'Analytics & Reporting', text: 'Clear dashboards, attribution and monthly growth reports.' },
-]
-
-export function Services() {
+export function ServicesGrid({ showHeading = true }: { showHeading?: boolean }) {
   return (
     <section id="services" className="scroll-mt-20 py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="What we do"
-          title={
-            <>
-              Growth built for the way <span className="font-serif font-normal italic text-primary">you</span> sell
-            </>
-          }
-          description="Three specialised programs, one obsession: profitable, repeatable revenue growth for your store."
-        />
-
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {coreServices.map((s) => (
-            <article
-              key={s.id}
-              id={s.id}
-              className={`flex flex-col rounded-3xl border p-8 ${
-                s.featured ? 'border-foreground bg-foreground text-background' : 'border-border bg-card'
-              }`}
+        {showHeading && (
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow="What we do"
+              title={
+                <>
+                  Four specialist programmes. <span className="text-primary">One standard of growth.</span>
+                </>
+              }
+              description="Each business model wins differently, so each one gets its own playbook, its own specialists and its own 30, 60 and 90 day plan."
+            />
+            <Link
+              href="/services"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
             >
-              <span
-                className={`flex size-12 items-center justify-center rounded-2xl ${
-                  s.featured ? 'bg-accent text-accent-foreground' : 'bg-primary/10 text-primary'
-                }`}
+              Compare all services
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
+
+        <ul className={`grid gap-5 sm:grid-cols-2 ${showHeading ? 'mt-14' : ''}`}>
+          {services.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/services/${s.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-xl hover:shadow-ink/10"
               >
-                <s.icon className="size-6" aria-hidden="true" />
-              </span>
-              <h3 className="mt-6 text-2xl font-semibold tracking-tight">{s.title}</h3>
-              <p className={`mt-3 leading-relaxed ${s.featured ? 'text-background/70' : 'text-muted-foreground'}`}>
-                {s.description}
-              </p>
-              <ul className="mt-6 flex flex-col gap-3 border-t border-current/10 pt-6">
-                {s.points.map((p) => (
-                  <li key={p} className="flex items-start gap-3 text-sm">
-                    <Check
-                      className={`mt-0.5 size-4 shrink-0 ${s.featured ? 'text-accent' : 'text-primary'}`}
+                <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                  <Image
+                    src={s.image || '/placeholder.svg'}
+                    alt={s.imageAlt}
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 flex size-10 items-center justify-center rounded-lg bg-card text-primary shadow-sm">
+                    <s.icon className="size-5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="text-2xl font-semibold tracking-tight">{s.name}</h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{s.short}</p>
+                  <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5">
+                    {s.stats.map((st) => (
+                      <div key={st.label}>
+                        <dd className="font-display text-lg font-semibold">{st.value}</dd>
+                        <dt className="text-xs leading-snug text-muted-foreground">{st.label}</dt>
+                      </div>
+                    ))}
+                  </dl>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    Explore {s.name}
+                    <ArrowUpRight
+                      className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#contact"
-                className={`mt-8 inline-flex h-11 items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                  s.featured
-                    ? 'bg-background text-foreground hover:bg-accent'
-                    : 'border border-border hover:bg-muted'
-                }`}
-              >
-                Get a {s.title.split(' ')[0]} plan
-              </a>
-            </article>
+                  </span>
+                </div>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
+      </div>
+    </section>
+  )
+}
 
-        <div className="mt-5 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+const capabilities = [
+  { icon: Megaphone, title: 'Paid social and search', text: 'Full funnel campaigns on Meta, TikTok, Google and Pinterest.' },
+  { icon: Search, title: 'Marketplace and store SEO', text: 'Etsy, Amazon and Shopify SEO that compounds every month.' },
+  { icon: MousePointerClick, title: 'Conversion optimisation', text: 'A/B testing, UX audits and product pages that sell.' },
+  { icon: Mail, title: 'Email and SMS', text: 'Klaviyo flows and campaigns that drive 30% or more of revenue.' },
+  { icon: Clapperboard, title: 'Creative studio', text: 'Ad creative, UGC, POD designs, mockups and product photography.' },
+  { icon: BarChart3, title: 'Analytics and reporting', text: 'Clean tracking, profit dashboards and monthly reviews.' },
+]
+
+export function Capabilities() {
+  return (
+    <section className="bg-muted py-24 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Included across every programme"
+          title="The full growth stack, under one roof"
+          description="No juggling freelancers. Strategy, creative, media buying and retention work together on one shared plan."
+        />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c) => (
-            <div key={c.title} className="bg-card p-7">
+            <div key={c.title} className="bg-card p-8">
               <c.icon className="size-5 text-primary" aria-hidden="true" />
-              <h3 className="mt-4 font-semibold">{c.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
+              <h3 className="mt-5 text-lg font-semibold">{c.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
             </div>
           ))}
         </div>

@@ -7,30 +7,38 @@ export function SectionHeading({
   description,
   align = 'left',
   inverted = false,
+  as: Tag = 'h2',
 }: {
   eyebrow: string
   title: ReactNode
-  description?: string
+  description?: ReactNode
   align?: 'left' | 'center'
   inverted?: boolean
+  as?: 'h1' | 'h2'
 }) {
   return (
     <div className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center')}>
       <p
         className={cn(
-          'inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest',
+          'text-xs font-semibold uppercase tracking-[0.2em]',
           inverted ? 'text-accent' : 'text-primary',
         )}
       >
-        <span className="h-px w-6 bg-current" aria-hidden="true" />
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{title}</h2>
+      <Tag
+        className={cn(
+          'mt-4 text-balance font-semibold leading-[1.1] tracking-tight',
+          Tag === 'h1' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-[2.75rem]',
+        )}
+      >
+        {title}
+      </Tag>
       {description && (
         <p
           className={cn(
-            'mt-4 text-pretty text-lg leading-relaxed',
-            inverted ? 'text-background/70' : 'text-muted-foreground',
+            'mt-5 text-pretty text-lg leading-relaxed',
+            inverted ? 'text-ink-foreground/70' : 'text-muted-foreground',
           )}
         >
           {description}

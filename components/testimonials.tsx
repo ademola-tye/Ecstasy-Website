@@ -1,102 +1,78 @@
-'use client'
-
-import { useState } from 'react'
-import { Star, Quote } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 
 const testimonials = [
   {
     name: 'Sarah Johnson',
-    role: 'Dropshipping Store Owner',
-    company: 'TechDrops Co.',
+    role: 'Dropshipping store owner',
     initials: 'SJ',
     result: '+320% revenue',
     quote:
-      'Ecstasy transformed our business from struggling to scaling fast. Their data-driven approach and continuous optimization resulted in 320% revenue growth in just 6 months.',
+      'Ecstasy took us from struggling to scaling. The weekly creative testing and the profit reporting changed how I run the whole business.',
   },
   {
     name: 'Marcus Chen',
-    role: 'Etsy Shop Owner',
-    company: 'Artisan Creations',
+    role: 'Etsy shop owner',
     initials: 'MC',
-    result: '+650% traffic',
+    result: 'Page one rankings',
     quote:
-      'I was buried in Etsy search for two years. Within four months of working with Ecstasy, my listings hit page one and orders became a daily thing instead of a weekly surprise.',
+      'I was buried in Etsy search for two years. Within 60 days my best listings were on page one and orders became a daily thing.',
+  },
+  {
+    name: 'Priya Nair',
+    role: 'Print on demand founder',
+    initials: 'PN',
+    result: '+271% in 30 days',
+    quote:
+      'They cut my catalogue in half and sales tripled. Their designers understand what actually sells, not just what looks nice.',
   },
   {
     name: 'Emily Rodriguez',
-    role: 'Handmade Brand Founder',
-    company: 'Craft & Co.',
+    role: 'Handmade brand founder',
     initials: 'ER',
-    result: '$42K / month',
+    result: '$9.4K per month',
     quote:
-      'They understood my craft and turned it into a real brand. The email flows alone now bring in a third of my revenue, and I finally have time to actually make things.',
+      'They understood my craft and turned it into a real brand. The email flows now bring in a third of my revenue.',
   },
 ]
 
 export function Testimonials() {
-  const [active, setActive] = useState(0)
-  const t = testimonials[active]
-
   return (
-    <section aria-labelledby="testimonials-heading" className="bg-muted py-24 lg:py-32">
+    <section aria-labelledby="testimonials-title" className="bg-muted py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div id="testimonials-heading">
+        <div id="testimonials-title">
           <SectionHeading
-            align="center"
             eyebrow="Testimonials"
-            title={
-              <>
-                Founders in a state of <span className="font-serif font-normal italic text-primary">ecstasy</span>
-              </>
-            }
+            title="Trusted by founders across every model"
+            description="From first time dropshippers to established Etsy sellers, here is what our clients say."
           />
         </div>
-
-        <figure className="relative mx-auto mt-14 max-w-4xl rounded-3xl border border-border bg-card p-8 sm:p-12">
-          <Quote className="size-10 text-primary/20" aria-hidden="true" />
-          <div className="mt-4 flex gap-0.5" aria-label="5 out of 5 stars">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="size-4 fill-primary text-primary" aria-hidden="true" />
-            ))}
-          </div>
-          <blockquote aria-live="polite" className="mt-5 text-pretty text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
-            {`"${t.quote}"`}
-          </blockquote>
-          <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
-                {t.initials}
-              </span>
-              <div>
-                <p className="font-semibold">{t.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {t.role} · {t.company}
-                </p>
-              </div>
-            </div>
-            <span className="rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground">{t.result}</span>
-          </figcaption>
-        </figure>
-
-        <div className="mx-auto mt-5 grid max-w-4xl gap-3 sm:grid-cols-3">
-          {testimonials.map((item, i) => (
-            <button
-              key={item.name}
-              type="button"
-              aria-pressed={active === i}
-              onClick={() => setActive(i)}
-              className={`rounded-2xl border p-4 text-left transition-colors ${
-                active === i ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:bg-background'
-              }`}
-            >
-              <p className="font-semibold">{item.name}</p>
-              <p className={`text-sm ${active === i ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
-                {item.company}
-              </p>
-            </button>
+        <ul className="mt-14 grid gap-5 md:grid-cols-2">
+          {testimonials.map((t) => (
+            <li key={t.name}>
+              <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-8">
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="size-4 fill-primary text-primary" aria-hidden="true" />
+                    ))}
+                  </div>
+                  <span className="rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{t.result}</span>
+                </div>
+                <blockquote className="mt-6 flex-1 text-pretty text-lg leading-relaxed">{`"${t.quote}"`}</blockquote>
+                <figcaption className="mt-8 flex items-center gap-3 border-t border-border pt-6">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-ink text-sm font-semibold text-ink-foreground">
+                    {t.initials}
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{t.name}</span>
+                    <span className="block text-sm text-muted-foreground">{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
