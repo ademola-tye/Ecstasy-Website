@@ -5,38 +5,12 @@ import { CheckCircle2, X } from 'lucide-react'
 import { OPEN_LEAD_POPUP_EVENT } from '@/components/lead-popup-trigger'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { contact } from '@/lib/site'
+import { countryCodes, DEFAULT_COUNTRY_ISO, findCountry } from '@/lib/country-codes'
 import { cn } from '@/lib/utils'
 
 const SESSION_KEY = 'ecstasy-lead-popup-dismissed'
 const AUTO_OPEN_DELAY_MS = 20000
 const AUTO_OPEN_SCROLL_RATIO = 0.4
-
-const countryCodes = [
-  { code: '+44', label: 'United Kingdom' },
-  { code: '+1', label: 'United States / Canada' },
-  { code: '+234', label: 'Nigeria' },
-  { code: '+233', label: 'Ghana' },
-  { code: '+254', label: 'Kenya' },
-  { code: '+27', label: 'South Africa' },
-  { code: '+353', label: 'Ireland' },
-  { code: '+61', label: 'Australia' },
-  { code: '+64', label: 'New Zealand' },
-  { code: '+91', label: 'India' },
-  { code: '+971', label: 'United Arab Emirates' },
-  { code: '+966', label: 'Saudi Arabia' },
-  { code: '+49', label: 'Germany' },
-  { code: '+33', label: 'France' },
-  { code: '+34', label: 'Spain' },
-  { code: '+39', label: 'Italy' },
-  { code: '+31', label: 'Netherlands' },
-  { code: '+46', label: 'Sweden' },
-  { code: '+52', label: 'Mexico' },
-  { code: '+55', label: 'Brazil' },
-  { code: '+63', label: 'Philippines' },
-  { code: '+65', label: 'Singapore' },
-  { code: '+60', label: 'Malaysia' },
-  { code: '+92', label: 'Pakistan' },
-]
 
 type Errors = Partial<Record<'name' | 'signedUp' | 'phone' | 'location', string>>
 
@@ -115,7 +89,8 @@ export function LeadPopup() {
     const data = new FormData(e.currentTarget)
     const name = String(data.get('name') ?? '').trim()
     const signedUp = String(data.get('signedUp') ?? '')
-    const countryCode = String(data.get('countryCode') ?? '')
+    const country = findCountry(String(data.get('countryCode') ?? ''))
+    const dial = country?.dial ?? ''
     const phoneRaw = String(data.get('phone') ?? '').trim()
     const phoneDigits = phoneRaw.replace(/\D/g, '')
     const location = String(data.get('location') ?? '').trim()
@@ -139,8 +114,8 @@ export function LeadPopup() {
     const message = [
       'Hi Ecstasy Growth, I would like to get started with GPRS (Global Product Research).',
       `Full name: ${name}`,
-      `Signed up with Ecstasy Growth: ${signedUp}`,
-      `Phone: ${countryCode} ${phoneDigits}`,
+      `Signed up on Shopify: ${signedUp}`,
+      `Phone: ${dial} ${phoneDigits}${country ? ` (${country.name})` : ''}`,
       `Location: ${location}`,
     ].join('\n')
     const url = `${destination.href}?text=${encodeURIComponent(message)}`
@@ -237,7 +212,7 @@ export function LeadPopup() {
               </div>
 
               <fieldset aria-describedby={errors.signedUp ? 'lead-signed-error' : undefined}>
-                <legend className="mb-1.5 text-sm font-medium">Have you signed up with Ecstasy Growth?</legend>
+                <legend className="mb-1.5 text-sm font-medium">Have you signed up on Shopify?</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {['Yes', 'No'].map((option) => (
                     <label
@@ -267,12 +242,12 @@ export function LeadPopup() {
                   <select
                     id="lead-country"
                     name="countryCode"
-                    defaultValue="+44"
-                    className={cn(fieldClass, 'w-28 shrink-0 pr-2')}
+                    defaultValue={DEFAULT_COUNTRY_ISO}
+                    className={cn(fieldClass, 'w-32 shrink-0 pr-2')}
                   >
                     {countryCodes.map((c) => (
-                      <option key={`${c.code}-${c.label}`} value={c.code}>
-                        {`${c.code} ${c.label}`}
+                      <option key={c.iso} value={c.iso}>
+                        {`${c.dial} ${c.name}`}
                       </option>
                     ))}
                   </select>

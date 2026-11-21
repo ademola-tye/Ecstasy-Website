@@ -3,6 +3,7 @@ import { PlatformStrip } from '@/components/platform-strip'
 import { GprsSection } from '@/components/gprs-section'
 import { CoreServices } from '@/components/core-services'
 import { HowItWorks } from '@/components/how-it-works'
+import { MarketingTeaser } from '@/components/marketing/marketing-teaser'
 import { WhyChoose } from '@/components/why-choose'
 import { WhoWeHelp } from '@/components/who-we-help'
 import { ServicesGrid } from '@/components/services'
@@ -16,6 +17,7 @@ export default function Home() {
       <PlatformStrip />
       <CoreServices />
       <GprsSection />
+      <MarketingTeaser />
       <HowItWorks />
       <WhyChoose />
       <WhoWeHelp />
