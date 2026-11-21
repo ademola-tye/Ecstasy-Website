@@ -5,17 +5,20 @@ import { SectionHeading } from '@/components/section-heading'
 const portfolioFocus = [
   {
     icon: BriefcaseBusiness,
-    title: 'Projects completed',
+    value: '75+',
+    title: 'Projects Successfully Completed',
     description: 'Ecommerce websites, digital marketing, and growth strategy engagements.',
   },
   {
     icon: Store,
-    title: 'Brands & businesses',
+    value: '50+',
+    title: 'Businesses & Brands Supported',
     description: 'Support for startups, independent store owners, and growing businesses.',
   },
   {
     icon: Globe2,
-    title: 'Countries served',
+    value: '15+',
+    title: 'Countries & Markets Served',
     description: 'Based in Nigeria, with remote support available to businesses internationally.',
   },
 ]
@@ -33,7 +36,8 @@ export function Projects() {
           {portfolioFocus.map((item) => (
             <li key={item.title} className="rounded-2xl border border-border bg-card p-7 sm:p-8">
               <item.icon className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-5 font-display text-xl font-semibold">{item.title}</h3>
+              <p className="mt-5 font-display text-4xl font-semibold tracking-tight">{item.value}</p>
+              <h3 className="mt-2 text-sm font-semibold">{item.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
             </li>
           ))}
