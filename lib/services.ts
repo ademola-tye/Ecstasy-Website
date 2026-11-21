@@ -19,7 +19,6 @@ export type Service = {
   imageAlt: string
   headline: string
   intro: string
-  stats: { value: string; label: string }[]
   challenges: string[]
   pillars: { title: string; items: string[] }[]
   plan: Phase[]
@@ -78,11 +77,6 @@ export const services: Service[] = [
     headline: 'Dropshipping stores built to last, not just to test.',
     intro:
       'Most dropshipping stores fail for the same reasons: copied products, thin offers and ad accounts that burn cash before the data matures. We treat your store like a real brand. That means validated products, pages that build trust, offers that lift order value and paid media that scales without collapsing your margin.',
-    stats: [
-      { value: '4.6x', label: 'Average blended ROAS' },
-      { value: '38%', label: 'Lower cost per purchase' },
-      { value: '2.9%', label: 'Average store conversion rate' },
-    ],
     challenges: [
       'Ad spend is going out every day but sales are inconsistent',
       'Competitors copy your winning product within a week',
@@ -190,11 +184,6 @@ export const services: Service[] = [
     headline: 'Get found on Etsy, then get chosen.',
     intro:
       'Etsy is a search engine first and a marketplace second. Beautiful products buried on page nine sell nothing. We combine deep keyword research, listing structure, thumbnail strategy and careful Etsy Ads management so your shop ranks for the searches buyers actually make, wins the click and converts. We also protect what makes your shop special, so growth never feels generic.',
-    stats: [
-      { value: '+348%', label: 'Average organic traffic lift' },
-      { value: '3.1x', label: 'Average Etsy Ads ROAS' },
-      { value: '72%', label: 'Shops reaching Star Seller' },
-    ],
     challenges: [
       'Your listings get views but very few favourites or sales',
       'You are not sure which keywords and tags to use',
@@ -302,11 +291,6 @@ export const services: Service[] = [
     headline: 'Print on demand brands with designs people actually buy.',
     intro:
       'Print on demand looks easy until you have uploaded 300 designs and sold eleven. Winning in POD comes down to three things: choosing niches with real buying intent, producing designs fast without losing quality, and getting those designs in front of buyers on the right marketplaces. We run all three for you across Etsy, Shopify, Amazon Merch and TikTok Shop.',
-    stats: [
-      { value: '40+', label: 'Designs produced per month' },
-      { value: '+271%', label: 'Average revenue lift in 30 days' },
-      { value: '34%', label: 'Average gross margin protected' },
-    ],
     challenges: [
       'You have hundreds of designs but only a handful sell',
       'Picking niches feels like guessing',
@@ -414,11 +398,6 @@ export const services: Service[] = [
     headline: 'Your craft deserves a brand to match.',
     intro:
       'Handmade businesses usually have the hardest part solved: a product people love. What is missing is the story, the storefront and the systems to reach new customers without the maker burning out. We build the brand and growth engine around your craft so you can spend more time making.',
-    stats: [
-      { value: '34%', label: 'Revenue from email flows' },
-      { value: '+1.7k%', label: 'Best client sales growth' },
-      { value: '58%', label: 'Average repeat customer rate' },
-    ],
     challenges: [
       'Sales depend on local markets and word of mouth',
       'Your story is strong but your website does not show it',

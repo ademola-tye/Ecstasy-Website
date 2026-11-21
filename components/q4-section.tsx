@@ -10,7 +10,7 @@ export const q4Months = [
     items: [
       'Holiday keywords added to Etsy and POD listings',
       'Gift focused designs and bundles launched',
-      'Creative bank of 30+ ads built and approved',
+      'Creative concepts developed and approved for testing',
       'Email list growth campaigns switched on',
     ],
   },
@@ -51,7 +51,7 @@ export function Q4Section() {
                   Q4 is where the year is <span className="text-primary">won or lost.</span>
                 </>
               }
-              description="For many of our clients, October to December delivers up to 40% of annual revenue. Our Q4 playbook gives dropshipping, Etsy and print on demand brands a month by month plan for the busiest season in ecommerce."
+              description="Our Q4 playbook gives dropshipping, Etsy and print on demand brands a month-by-month plan for preparing for the busiest season in ecommerce."
             />
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link

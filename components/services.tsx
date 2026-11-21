@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, BarChart3, Clapperboard, Mail, Megaphone, MousePointerClick, Search } from 'lucide-react'
+import { ArrowUpRight, BarChart3, Blocks, Clapperboard, Mail, Megaphone, MousePointerClick, Palette, ScanSearch, Search, ShoppingBag, Store, Target, Workflow } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { services } from '@/lib/services'
 
@@ -51,14 +51,6 @@ export function ServicesGrid({ showHeading = true }: { showHeading?: boolean }) 
                 <div className="flex flex-1 flex-col p-7">
                   <h3 className="text-2xl font-semibold tracking-tight">{s.name}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{s.short}</p>
-                  <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5">
-                    {s.stats.map((st) => (
-                      <div key={st.label}>
-                        <dd className="font-display text-lg font-semibold">{st.value}</dd>
-                        <dt className="text-xs leading-snug text-muted-foreground">{st.label}</dt>
-                      </div>
-                    ))}
-                  </dl>
                   <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                     Explore {s.name}
                     <ArrowUpRight
@@ -77,12 +69,18 @@ export function ServicesGrid({ showHeading = true }: { showHeading?: boolean }) 
 }
 
 const capabilities = [
-  { icon: Megaphone, title: 'Paid social and search', text: 'Full funnel campaigns on Meta, TikTok, Google and Pinterest.' },
-  { icon: Search, title: 'Marketplace and store SEO', text: 'Etsy, Amazon and Shopify SEO that compounds every month.' },
-  { icon: MousePointerClick, title: 'Conversion optimisation', text: 'A/B testing, UX audits and product pages that sell.' },
-  { icon: Mail, title: 'Email and SMS', text: 'Klaviyo flows and campaigns that drive 30% or more of revenue.' },
-  { icon: Clapperboard, title: 'Creative studio', text: 'Ad creative, UGC, POD designs, mockups and product photography.' },
-  { icon: BarChart3, title: 'Analytics and reporting', text: 'Clean tracking, profit dashboards and monthly reviews.' },
+  { icon: Store, title: 'Shopify store design & development', text: 'Store setup, theme customization, and a considered shopping experience.' },
+  { icon: ShoppingBag, title: 'eCommerce website design', text: 'Responsive storefronts designed around your brand and customer journey.' },
+  { icon: Store, title: 'Etsy shop optimization & growth', text: 'Listing structure, shop presentation, and marketplace guidance.' },
+  { icon: ShoppingBag, title: 'Amazon store optimization', text: 'Product detail pages and storefront content built for marketplace shoppers.' },
+  { icon: Target, title: 'Digital marketing strategy', text: 'A focused marketing plan shaped around your audience and business goals.' },
+  { icon: Search, title: 'Search engine optimization', text: 'Technical foundations, keyword research, and useful search-led content.' },
+  { icon: Megaphone, title: 'Paid advertising', text: 'Campaign planning and iteration across relevant advertising platforms.' },
+  { icon: MousePointerClick, title: 'Conversion rate optimization', text: 'Practical improvements to product pages, navigation, and checkout.' },
+  { icon: Mail, title: 'Email marketing & automation', text: 'Customer communication flows that support engagement and retention.' },
+  { icon: Workflow, title: 'Business automation & CRM', text: 'Connected workflows and customer systems to simplify operations.' },
+  { icon: Palette, title: 'Brand development', text: 'A cohesive identity and positioning that helps customers recognize your business.' },
+  { icon: ScanSearch, title: 'Product & market research', text: 'Explore customer demand, category context, and product opportunities.' },
 ]
 
 export function Capabilities() {
@@ -91,16 +89,17 @@ export function Capabilities() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Included across every programme"
-          title="The full growth stack, under one roof"
-          description="No juggling freelancers. Strategy, creative, media buying and retention work together on one shared plan."
+          title="Support for every stage of your online business"
+          description="From storefront design and research to marketing, optimization, and automation, explore the capabilities available to support your next step."
         />
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c) => (
-            <div key={c.title} className="bg-card p-8">
+            <Link key={c.title} href="/contact" className="group bg-card p-8 transition-colors hover:bg-background">
               <c.icon className="size-5 text-primary" aria-hidden="true" />
               <h3 className="mt-5 text-lg font-semibold">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
-            </div>
+              <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">Discuss this service <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></span>
+            </Link>
           ))}
         </div>
       </div>

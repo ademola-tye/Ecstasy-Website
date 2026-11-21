@@ -9,6 +9,9 @@ import { WhoWeHelp } from '@/components/who-we-help'
 import { ServicesGrid } from '@/components/services'
 import { Faq, homeFaqs } from '@/components/faq'
 import { FinalCta } from '@/components/final-cta'
+import { StoreReferences } from '@/components/store-references'
+import { FounderProfile } from '@/components/founder-profile'
+import { Projects } from '@/components/projects'
 
 export default function Home() {
   return (
@@ -22,6 +25,9 @@ export default function Home() {
       <WhyChoose />
       <WhoWeHelp />
       <ServicesGrid />
+      <StoreReferences />
+      <Projects />
+      <FounderProfile />
       <Faq
         items={homeFaqs}
         title="Frequently asked questions"
