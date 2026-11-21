@@ -17,6 +17,7 @@ export const contact = {
 } as const
 
 export const mainNav = [
+  { label: 'Portfolio', href: '/#portfolio' },
   { label: 'GPRS', href: '/gprs' },
   { label: 'Marketing', href: '/marketing' },
   { label: 'Case Studies', href: '/case-studies' },

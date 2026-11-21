@@ -7,7 +7,7 @@ import { FinalCta } from '@/components/final-cta'
 
 export const metadata: Metadata = {
   title: 'Case Studies',
-  description: 'Real results from dropshipping, Etsy, print on demand and handmade clients in 30, 60 and 90 days.',
+  description: 'Explore public eCommerce store references and learn how Ecstasy Growth approaches client work.',
 }
 
 export default function CaseStudiesPage() {
@@ -18,10 +18,10 @@ export default function CaseStudiesPage() {
         eyebrow="Case studies"
         title={
           <>
-            Results measured in <span className="text-primary">30, 60 and 90 days.</span>
+            eCommerce references and <span className="text-primary">client projects.</span>
           </>
         }
-        description="Every client starts with an audit and a staged plan. These are the numbers that came out the other side."
+        description="Browse public storefront references and a dedicated space for verified Ecstasy Growth client projects."
       />
       <CaseStudies showHeading={false} />
       <Projects />

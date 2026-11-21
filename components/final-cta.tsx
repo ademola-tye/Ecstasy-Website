@@ -12,18 +12,20 @@ export function FinalCta() {
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Talk to Ecstasy Growth</p>
             <h2 className="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Ready to Explore Your Next Ecommerce Opportunity?
+              Ready to Build Something Exceptional?
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-foreground/70">
-              {
-                "Let's take the guesswork out of product selection. Connect with Ecstasy Growth and discover how better research can help you make more informed business decisions."
-              }
+              {"Whether you're launching a new online business or looking to take an existing brand to the next level, Ecstasy Growth is ready to help you move forward."}
             </p>
             <Link
               href="/contact"
               className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-medium text-ink transition-colors hover:bg-accent"
             >
-              Talk to Our Team
+              Start a Project
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link href="/contact" className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-ink-foreground/25 px-6 font-medium text-ink-foreground transition-colors hover:bg-ink-foreground/10 sm:ml-3">
+              Contact Us
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

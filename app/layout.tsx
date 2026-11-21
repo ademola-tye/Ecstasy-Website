@@ -22,7 +22,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL('https://ecstasygrowth.com'),
   title: {
-    default: 'Ecstasy Growth | Global Product Research and Ecommerce Growth',
+    default: 'Ecstasy Growth | eCommerce Strategy, Design & Growth',
     template: '%s | Ecstasy Growth',
   },
   description:

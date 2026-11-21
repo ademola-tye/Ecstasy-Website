@@ -60,14 +60,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted lg:col-span-7">
             <Image src={service.image || '/placeholder.svg'} alt={service.imageAlt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" priority />
           </div>
-          <dl className="flex flex-col justify-center gap-4 lg:col-span-5">
-            {service.stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-border bg-card p-6">
-                <dd className="font-display text-4xl font-semibold tracking-tight text-primary">{s.value}</dd>
-                <dt className="mt-1 text-sm text-muted-foreground">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
+          <div className="flex flex-col justify-center lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">A considered approach</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight">Built around your business</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">Every store has its own goals, customers, and constraints. We start by understanding your context, then shape practical recommendations around the opportunities that matter to you.</p>
+            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Discuss your goals <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
 
