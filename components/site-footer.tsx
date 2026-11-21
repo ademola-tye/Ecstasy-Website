@@ -7,6 +7,8 @@ import { coreServices, contact } from '@/lib/site'
 const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'GPRS', href: '/gprs' },
+  { label: 'Marketing', href: '/marketing' },
+  { label: 'SEO, AEO & GEO', href: '/marketing#search-evolution' },
   { label: 'All Services', href: '/services' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Q4 Playbook', href: '/q4-playbook' },

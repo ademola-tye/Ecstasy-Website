@@ -18,6 +18,7 @@ export const contact = {
 
 export const mainNav = [
   { label: 'GPRS', href: '/gprs' },
+  { label: 'Marketing', href: '/marketing' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Q4 Playbook', href: '/q4-playbook' },
   { label: 'Pricing', href: '/pricing' },
