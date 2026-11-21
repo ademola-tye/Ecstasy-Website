@@ -44,7 +44,17 @@ export function FounderProfile() {
           </div>
         </div>
         <dl className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
-          {[['Projects Successfully Completed', 'Verified figures will be added when available'], ['Businesses & Brands Supported', 'Verified figures will be added when available'], ['Countries & Markets Served', 'Verified figures will be added when available']].map(([label, note]) => <div key={label} className="bg-card p-6 sm:p-8"><dt className="text-sm font-semibold">{label}</dt><dd className="mt-3 font-display text-3xl font-semibold text-primary">—</dd><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{note}</p></div>)}
+          {[
+            ['Projects Successfully Completed', '75+', 'Verified figures will be added when available'],
+            ['Businesses & Brands Supported', '50+', 'Verified figures will be added when available'],
+            ['Countries & Markets Served', '15+', 'Verified figures will be added when available'],
+          ].map(([label, value, note]) => (
+            <div key={label} className="bg-card p-6 sm:p-8">
+              <dt className="text-sm font-semibold">{label}</dt>
+              <dd className="mt-3 font-display text-3xl font-semibold text-primary">{value}</dd>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{note}</p>
+            </div>
+          ))}
         </dl>
       </div>
     </section>
