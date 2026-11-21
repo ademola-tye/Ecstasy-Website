@@ -6,7 +6,7 @@ import { contact } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Book a free store audit with Ecstasy. Email ecstasy.outreach@gmail.com or WhatsApp +44 7848 487473 or +1 249 209 3831.',
+  description: 'Talk to the Ecstasy Growth team. Email info@ecstasygrowth.com or WhatsApp +44 7848 487473 or +1 249 209 3831.',
 }
 
 export default function ContactPage() {

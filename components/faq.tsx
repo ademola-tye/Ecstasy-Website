@@ -25,7 +25,42 @@ export const generalFaqs: FaqItem[] = [
   },
   {
     q: 'How do I get in touch quickly?',
-    a: 'Message us on WhatsApp at +44 7848 487473 (UK) or +1 249 209 3831 (North America), or email ecstasy.outreach@gmail.com. We usually reply within a few hours.',
+    a: 'Message us on WhatsApp at +44 7848 487473 (UK) or +1 249 209 3831 (North America), or email info@ecstasygrowth.com. We usually reply within a few hours.',
+  },
+]
+
+export const homeFaqs: FaqItem[] = [
+  {
+    q: 'What is Ecstasy Growth?',
+    a: 'Ecstasy Growth is an ecommerce research and growth company. We help aspiring and established ecommerce entrepreneurs identify promising product opportunities through research, market insights and strategic guidance, so they can make more informed decisions before investing time and money.',
+  },
+  {
+    q: 'What does GPRS stand for?',
+    a: 'GPRS stands for Global Product Research. It is our structured approach to exploring product and market opportunities for ecommerce businesses.',
+  },
+  {
+    q: 'How does Global Product Research work?',
+    a: 'You start by telling us about your business, goals and interests. We then learn about your business stage, preferred market and research needs, and help you explore areas such as product demand, emerging opportunities, niche and competitor research, positioning and sourcing considerations. You can then use those insights to decide on your next steps.',
+  },
+  {
+    q: 'Can beginners use GPRS?',
+    a: 'Yes. GPRS is designed to be beginner friendly. If you are new to ecommerce, we explain the concepts in plain language and help you understand your options before you commit to a product.',
+  },
+  {
+    q: 'Do I need an existing Shopify store?',
+    a: 'No. You can come to us before you have a store at all, while you are still exploring ideas. We also work with existing Shopify store owners and other online sellers who are looking for new product opportunities.',
+  },
+  {
+    q: 'How do I get started?',
+    a: 'Click "Get Started With GPRS" anywhere on the site and fill in the short form. Your details are sent to our team on WhatsApp so we can contact you about your enquiry. You can also email or message us directly.',
+  },
+  {
+    q: 'Can I get product research tailored to my niche?',
+    a: 'Yes. Research is shaped around your chosen niche, market and goals. Tell us what you are interested in when you get in touch and we will take it into account.',
+  },
+  {
+    q: 'How can I contact the Ecstasy Growth team?',
+    a: 'Email us at info@ecstasygrowth.com or message us on WhatsApp at +44 7848 487473 (UK) or +1 249 209 3831 (North America). You can also use the form on our contact page.',
   },
 ]
 
