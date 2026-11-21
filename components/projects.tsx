@@ -1,17 +1,51 @@
 import Link from 'next/link'
-import { ArrowUpRight, BriefcaseBusiness } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, Globe2, Store } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
+
+const portfolioFocus = [
+  {
+    icon: BriefcaseBusiness,
+    title: 'Projects completed',
+    description: 'Ecommerce websites, digital marketing, and growth strategy engagements.',
+  },
+  {
+    icon: Store,
+    title: 'Brands & businesses',
+    description: 'Support for startups, independent store owners, and growing businesses.',
+  },
+  {
+    icon: Globe2,
+    title: 'Countries served',
+    description: 'Based in Nigeria, with remote support available to businesses internationally.',
+  },
+]
 
 export function Projects() {
   return (
     <section className="border-t border-border py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Ecstasy Growth portfolio" title="Our Client Projects" description="A home for real projects completed with Ecstasy Growth." />
-        <div className="mt-12 rounded-2xl border border-border bg-card p-8 sm:p-12">
-          <BriefcaseBusiness className="size-6 text-primary" aria-hidden="true" />
-          <h3 className="mt-5 font-display text-2xl font-semibold">Client work will be added as it is approved to share</h3>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Public store references elsewhere on this page are examples for inspiration, not Ecstasy Growth client projects. This section is reserved for genuine client work.</p>
-          <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Start a project <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+        <SectionHeading
+          eyebrow="Ecstasy Growth portfolio"
+          title="Projects, brands & businesses"
+          description="A growing portfolio of ecommerce, marketing, and business-growth work. We share client names and results only with permission."
+        />
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          {portfolioFocus.map((item) => (
+            <li key={item.title} className="rounded-2xl border border-border bg-card p-7 sm:p-8">
+              <item.icon className="size-6 text-primary" aria-hidden="true" />
+              <h3 className="mt-5 font-display text-xl font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-muted/50 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h3 className="font-display text-xl font-semibold">Have a project in mind?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Let&apos;s build a stronger online presence for your business.</p>
+          </div>
+          <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            Start a project <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
