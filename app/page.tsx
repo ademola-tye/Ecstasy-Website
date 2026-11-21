@@ -1,10 +1,12 @@
 import { Hero } from '@/components/hero'
 import { PlatformStrip } from '@/components/platform-strip'
+import { GprsSection } from '@/components/gprs-section'
+import { CoreServices } from '@/components/core-services'
+import { HowItWorks } from '@/components/how-it-works'
+import { WhyChoose } from '@/components/why-choose'
+import { WhoWeHelp } from '@/components/who-we-help'
 import { ServicesGrid } from '@/components/services'
-import { Roadmap } from '@/components/roadmap'
-import { Q4Section } from '@/components/q4-section'
-import { CaseStudies } from '@/components/case-studies'
-import { Testimonials } from '@/components/testimonials'
+import { Faq, homeFaqs } from '@/components/faq'
 import { FinalCta } from '@/components/final-cta'
 
 export default function Home() {
@@ -12,11 +14,17 @@ export default function Home() {
     <>
       <Hero />
       <PlatformStrip />
+      <CoreServices />
+      <GprsSection />
+      <HowItWorks />
+      <WhyChoose />
+      <WhoWeHelp />
       <ServicesGrid />
-      <Roadmap />
-      <Q4Section />
-      <CaseStudies />
-      <Testimonials />
+      <Faq
+        items={homeFaqs}
+        title="Frequently asked questions"
+        description="Everything you need to know about Ecstasy Growth and GPRS. Cannot find your answer? Get in touch with our team."
+      />
       <FinalCta />
     </>
   )

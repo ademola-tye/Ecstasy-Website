@@ -4,6 +4,7 @@ import { Inter_Tight, Manrope } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
+import { LeadPopup } from '@/components/lead-popup'
 import './globals.css'
 
 const interTight = Inter_Tight({
@@ -19,14 +20,20 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ecstasygrowth.com'),
   title: {
-    default: 'Ecstasy | Ecommerce Growth Agency for Dropshipping, Etsy and Print on Demand',
-    template: '%s | Ecstasy',
+    default: 'Ecstasy Growth | Global Product Research and Ecommerce Growth',
+    template: '%s | Ecstasy Growth',
   },
   description:
-    'Ecstasy is an ecommerce growth agency for dropshipping stores, Etsy shops, print on demand brands and handmade businesses. Clear 30, 60 and 90 day growth plans. Book a free store audit.',
+    'Ecstasy Growth helps aspiring and established ecommerce entrepreneurs find promising product opportunities through Global Product Research (GPRS), market insights and strategic guidance.',
   generator: 'v0.app',
   keywords: [
+    'global product research',
+    'GPRS',
+    'ecommerce product research',
+    'winning product research',
+    'niche analysis',
     'ecommerce growth agency',
     'dropshipping marketing',
     'Etsy SEO agency',
@@ -36,8 +43,9 @@ export const metadata: Metadata = {
     'Q4 ecommerce strategy',
   ],
   openGraph: {
-    title: 'Ecstasy | Ecommerce Growth Agency',
-    description: 'Growth for dropshipping stores, Etsy shops, print on demand and handmade brands.',
+    title: 'Ecstasy Growth | Find Better Products. Grow Your Ecommerce Business.',
+    description:
+      'Research, market insights and strategic guidance to help ecommerce entrepreneurs make more informed product decisions.',
     type: 'website',
   },
   icons: {
@@ -63,6 +71,7 @@ export default function RootLayout({
         <main>{children}</main>
         <SiteFooter />
         <WhatsAppButton />
+        <LeadPopup />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { contact } from '@/lib/site'
 
 export function FinalCta() {
@@ -9,19 +10,20 @@ export function FinalCta() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-primary/40 blur-3xl" />
         <div className="relative grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Free store audit</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Talk to Ecstasy Growth</p>
             <h2 className="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Ready to see what the next 90 days could look like?
+              Ready to Explore Your Next Ecommerce Opportunity?
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-foreground/70">
-              Book a free audit. We will review your store or shop, show you the biggest opportunities and hand you a 30,
-              60 and 90 day plan. It is yours to keep either way.
+              {
+                "Let's take the guesswork out of product selection. Connect with Ecstasy Growth and discover how better research can help you make more informed business decisions."
+              }
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-md bg-white px-6 font-medium text-ink transition-colors hover:bg-accent"
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 font-medium text-ink transition-colors hover:bg-accent"
             >
-              Book my free audit
+              Talk to Our Team
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -29,7 +31,7 @@ export function FinalCta() {
           <ul className="flex flex-col gap-3 lg:col-span-5">
             <li>
               <a
-                href={`mailto:${contact.email}?subject=Free%20Store%20Audit`}
+                href={`mailto:${contact.email}?subject=${encodeURIComponent('Ecommerce enquiry')}`}
                 className="flex items-center gap-4 rounded-xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 transition-colors hover:bg-ink-foreground/10"
               >
                 <Mail className="size-5 shrink-0 text-accent" aria-hidden="true" />
@@ -47,7 +49,7 @@ export function FinalCta() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 rounded-xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 transition-colors hover:bg-ink-foreground/10"
                 >
-                  <MessageCircle className="size-5 shrink-0 text-accent" aria-hidden="true" />
+                  <WhatsAppIcon className="size-5 shrink-0 text-accent" />
                   <span>
                     <span className="block text-xs text-ink-foreground/60">{`WhatsApp, ${w.region}`}</span>
                     <span className="block font-medium">{w.display}</span>

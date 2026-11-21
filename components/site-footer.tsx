@@ -1,16 +1,26 @@
 import Link from 'next/link'
-import { Mail, MessageCircle } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { Logo } from '@/components/logo'
-import { services } from '@/lib/services'
-import { contact } from '@/lib/site'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
+import { coreServices, contact } from '@/lib/site'
 
-const company = [
-  { label: 'About', href: '/about' },
+const quickLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'GPRS', href: '/gprs' },
+  { label: 'All Services', href: '/services' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Q4 Playbook', href: '/q4-playbook' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
+
+const legal = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms and Conditions', href: '/terms' },
+]
+
+const linkClass = 'text-sm text-ink-foreground/70 transition-colors hover:text-white'
 
 export function SiteFooter() {
   return (
@@ -20,30 +30,18 @@ export function SiteFooter() {
           <div className="lg:col-span-4">
             <Logo inverted />
             <p className="mt-6 max-w-sm leading-relaxed text-ink-foreground/70">
-              The ecommerce growth agency for dropshipping stores, Etsy shops, print on demand brands and handmade
-              businesses that want to scale with confidence.
+              Ecstasy Growth helps aspiring and established ecommerce entrepreneurs find better product opportunities
+              through research, market insights and practical guidance.
             </p>
           </div>
 
           <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h2 className="text-sm font-semibold">Services</h2>
+              <h2 className="text-sm font-semibold">Quick Links</h2>
               <ul className="mt-4 flex flex-col gap-3">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={`/services/${s.slug}`} className="text-sm text-ink-foreground/70 transition-colors hover:text-white">
-                      {s.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="text-sm font-semibold">Company</h2>
-              <ul className="mt-4 flex flex-col gap-3">
-                {company.map((l) => (
+                {quickLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-ink-foreground/70 transition-colors hover:text-white">
+                    <Link href={l.href} className={linkClass}>
                       {l.label}
                     </Link>
                   </li>
@@ -51,13 +49,22 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-semibold">Get in touch</h2>
+              <h2 className="text-sm font-semibold">Our Services</h2>
+              <ul className="mt-4 flex flex-col gap-3">
+                {coreServices.map((s) => (
+                  <li key={s.id}>
+                    <Link href={s.href} className={linkClass}>
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold">Contact</h2>
               <ul className="mt-4 flex flex-col gap-3">
                 <li>
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="inline-flex items-center gap-2 break-all text-sm text-ink-foreground/70 transition-colors hover:text-white"
-                  >
+                  <a href={`mailto:${contact.email}`} className={`inline-flex items-center gap-2 break-all ${linkClass}`}>
                     <Mail className="size-4 shrink-0" aria-hidden="true" />
                     {contact.email}
                   </a>
@@ -68,9 +75,9 @@ export function SiteFooter() {
                       href={w.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-ink-foreground/70 transition-colors hover:text-white"
+                      className={`inline-flex items-start gap-2 ${linkClass}`}
                     >
-                      <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+                      <WhatsAppIcon className="mt-0.5 size-4 shrink-0" />
                       <span>
                         {w.display}
                         <span className="block text-xs text-ink-foreground/50">WhatsApp, {w.region}</span>
@@ -83,9 +90,17 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-ink-foreground/15 pt-8 text-sm text-ink-foreground/60 sm:flex-row">
-          <p>{`Copyright ${new Date().getFullYear()} Ecstasy Commerce Growth. All rights reserved.`}</p>
-          <p>Serving clients in the UK, US, Canada and worldwide.</p>
+        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-ink-foreground/15 pt-8 text-sm text-ink-foreground/60 md:flex-row md:items-center">
+          <p>{`Copyright ${new Date().getFullYear()} Ecstasy Growth. All rights reserved.`}</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {legal.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition-colors hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
